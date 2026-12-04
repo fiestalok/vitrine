@@ -229,12 +229,18 @@
     @media (max-width: 520px) {
       .panel {
         right: 0; bottom: 0;
-        width: 100vw;
+        width: 100%;
+        max-width: none;
         height: 100vh;
-        max-height: 100vh;
+        height: 100dvh;
+        max-height: none;
         border-radius: 0;
       }
       .bubble { right: 16px; bottom: 16px; }
+      /* Panel is full-screen: the header close button replaces the bubble. */
+      .bubble.is-open { display: none; }
+      /* >= 16px prevents iOS Safari from zooming on focus. */
+      input { font-size: 16px; }
     }
   `;
   root.appendChild(style);
@@ -283,6 +289,7 @@
 
   function setOpen(open) {
     panel.classList.toggle('open', open);
+    bubble.classList.toggle('is-open', open);
     bubble.innerHTML = open ? ICON_CLOSE : ICON_CHAT;
     bubble.setAttribute('aria-label', open ? 'Fermer le chat' : 'Ouvrir le chat');
     try { localStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch {}
